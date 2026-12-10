@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+// Release signing is optional and never stored in the source tree:
+//   ./gradlew assembleRelease -PsigningDir=/path/to/folder
+// The folder must contain github-signing.properties with storeFile, storePassword, keyAlias and keyPassword.
+def signingDir = project.findProperty('signingDir') ?: System.getenv('PDFMERGER_SIGNING_DIR')
+def signing = new Properties()
+def signingFile = signingDir ? new File(signingDir.toString(), 'github-signing.properties') : null
+if (signingFile != null && signingFile.isFile()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace 'com.example.pdfmerger'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'app.pdfmerger'
+        minSdk 29
+        targetSdk 35
+        versionCode 5
+        versionName '5.0'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    signingConfigs {
+        release {
+            if (signing.getProperty('storeFile')) {
+                storeFile new File(signingDir.toString(), signing.getProperty('storeFile'))
+                storePassword signing.getProperty('storePassword')
+                keyAlias signing.getProperty('keyAlias')
+                keyPassword signing.getProperty('keyPassword')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            vcsInfo.include false
+            if (signing.getProperty('storeFile')) signingConfig signingConfigs.release
+        }
+    }
+    // No Google-encrypted dependency metadata block in the APK.
+    dependenciesInfo { includeInApk false; includeInBundle false }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation 'com.tom-roush:pdfbox-android:2.0.27.0' }

@@ -1,0 +1,8 @@
+Simple PDF Merger
+Copyright 2026 The Simple PDF Merger authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product uses PDFBox-Android (https://github.com/TomRoush/PdfBox-Android),
+licensed under the Apache License, Version 2.0, together with its Bouncy Castle
+dependencies (MIT-style Bouncy Castle licence).

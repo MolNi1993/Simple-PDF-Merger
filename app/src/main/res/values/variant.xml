@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GitHub edition: English by default, language screen on first start. -->
+<resources>
+    <string name="app_name" translatable="false">PDF Merger</string>
+    <string name="default_language" translatable="false">en</string>
+    <bool name="language_picker_on_first_start">true</bool>
+</resources>
